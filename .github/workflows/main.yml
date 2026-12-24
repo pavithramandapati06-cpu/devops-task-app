@@ -1,0 +1,44 @@
+
+name: Task Management App CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check Project Files
+        run: |
+          test -f index.html
+          test -f style.css
+          test -f script.jss
+          echo "All project files are available"
+
+      - name: Validate HTML
+        run: |
+          grep -qi "<html" index.html
+          grep -qi "</html>" index.html
+          echo "HTML validation passed"
+
+      - name: Validate CSS
+        run: |
+          test -s style.css
+          echo "CSS validation passed"
+
+      - name: Validate JavaScript
+        run: |
+          node --check < script.jss
+          echo "JavaScript validation passed"
+
+      - name: Build Completed
+        run: echo "Task Management App CI Pipeline Successful!"
